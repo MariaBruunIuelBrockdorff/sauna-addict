@@ -71,7 +71,7 @@ def members():
                 "community", "Group enjoying a saunagus together in Copenhagen", [("Join the club", "#join")], kicker="The Club", short=True)
     body += f'''<section class="band pad" id="join"><div class="wrap split"><div><h2>Join the ritual</h2>
 <p class="lead">Receive curated guides, exclusive experiences, product recommendations and stories from the world of Nordic wellness.{todo("Maria: hvilke medlemsfordele gælder nu?")}</p>
-<form class="news" action="https://formsubmit.co/{EMAIL}" method="POST" data-validate novalidate>
+<form class="news" action="https://formsubmit.co/{EMAIL}" method="POST" data-validate data-msg="Please add your name and a valid email address." novalidate>
 <input type="hidden" name="_subject" value="New Sauna Club sign-up"><input type="hidden" name="_next" value="{SITE}/thank-you"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="email" name="email" placeholder="Your email" aria-label="Email" required><button class="btn hot" type="submit">Join</button>
 <span class="formmsg" role="status" style="flex-basis:100%;font-size:14px;color:var(--soft)">We respect your privacy. Unsubscribe any time.</span></form></div>

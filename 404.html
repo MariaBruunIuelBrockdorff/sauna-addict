@@ -46,7 +46,7 @@
 b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}});
 document.querySelectorAll('form[data-validate]').forEach(f=>f.addEventListener('submit',ev=>{const m=f.querySelector('[name=email]'),nm=f.querySelector('[name=name]'),s=f.querySelector('.formmsg');
-if((nm&&!nm.value.trim())||(m&&!/^\S+@\S+\.\S+$/.test(m.value.trim()))){ev.preventDefault();if(s)s.textContent='Please add your name and a valid email address.';(nm&&!nm.value.trim()?nm:m).focus()}}));}
+if((nm&&!nm.value.trim())||(m&&!/^\S+@\S+\.\S+$/.test(m.value.trim()))){ev.preventDefault();if(s)s.textContent=f.dataset.msg;(nm&&!nm.value.trim()?nm:m).focus()}}));}
 </script>
 </body>
 </html>

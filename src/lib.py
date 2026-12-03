@@ -11,8 +11,8 @@ CDN = "https://images.squarespace-cdn.com/content/v1/68fe5d0f1f44913a61236fa5/"
 EMAIL = "info@saunaaddict.com"
 PHONE = "+45 40 82 82 60"
 PHONE_TEL = "+4540828260"
-# Show yellow "missing text" markers. Must be False before go-live.
-SHOW_TODO = os.environ.get("SHOW_TODO", "1") == "1"
+# Yellow "missing text" markers: SHOW_TODO=1 python3 src/build.py to see what is still missing.
+SHOW_TODO = os.environ.get("SHOW_TODO", "0") == "1"
 
 # Images reused from the current Squarespace site. key -> path on the Squarespace CDN.
 # scripts/fetch-images downloads them to assets/img/<key>.jpg; until then the CDN is used.
@@ -115,7 +115,7 @@ SCRIPT = '''<script>
 b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}});
 document.querySelectorAll('form[data-validate]').forEach(f=>f.addEventListener('submit',ev=>{const m=f.querySelector('[name=email]'),nm=f.querySelector('[name=name]'),s=f.querySelector('.formmsg');
-if((nm&&!nm.value.trim())||(m&&!/^\\S+@\\S+\\.\\S+$/.test(m.value.trim()))){ev.preventDefault();if(s)s.textContent='Please add your name and a valid email address.';(nm&&!nm.value.trim()?nm:m).focus()}}));}
+if((nm&&!nm.value.trim())||(m&&!/^\\S+@\\S+\\.\\S+$/.test(m.value.trim()))){ev.preventDefault();if(s)s.textContent=f.dataset.msg;(nm&&!nm.value.trim()?nm:m).focus()}}));}
 </script>'''
 
 
@@ -269,7 +269,7 @@ def enquiry(h2="Book a gus",
       <p class="lead" style="margin-top:20px">{lead}</p>
       <p class="direct">Prefer to write or call?<br><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="tel:{PHONE_TEL}">{PHONE}</a></p>
     </div>
-    <form class="enq" action="https://formsubmit.co/{EMAIL}" method="POST" data-validate novalidate>
+    <form class="enq" action="https://formsubmit.co/{EMAIL}" method="POST" data-validate data-msg="Please add your name and a valid email address." novalidate>
       <input type="hidden" name="_subject" value="New enquiry from saunaaddict.com">
       <input type="hidden" name="_next" value="{SITE}/thank-you">
       <input type="hidden" name="_template" value="table">
