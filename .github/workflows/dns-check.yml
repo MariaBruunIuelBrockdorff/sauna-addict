@@ -1,0 +1,11 @@
+name: DNS check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo apt-get install -y whois >/dev/null 2>&1 || true
+          for t in NS A AAAA CNAME MX TXT; do echo "== $t"; dig +short saunaaddict.com $t; done
+          echo "== www"; dig +short www.saunaaddict.com CNAME
+          echo "== WHOIS"; whois saunaaddict.com | grep -iE "registrar:|registrar url|name server|expir" | head -12
