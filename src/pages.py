@@ -66,7 +66,7 @@ def home():
                      INCLUDED, "sea-dip", "Sea dip from a waterfront sauna in Copenhagen")
     body += split("Saunas you can't usually book", [
         "We collaborate with unique saunas in Copenhagen where you would normally need a membership or a hotel room to use the sauna. Through Sauna Addict, your team or group gets access on the day and time that suits you.",
-        "Every venue is chosen for atmosphere, direct access to cold water and premium facilities." + todo("Maria: hvilke partnersaunaer må nævnes ved navn?")],
+        "Tell us where your team or group is based, and we will recommend the best sauna near you. Every venue is chosen for atmosphere, direct access to cold water and premium facilities."],
         "floating", "Guests jumping into the sea from a floating sauna in Copenhagen", flip=True, cls="warm", btn=("Book a gus", "#contact"))
     body += grid4("Hospitality partnerships",
                   "We bring curated sauna rituals to existing venues rather than running our own.", [
