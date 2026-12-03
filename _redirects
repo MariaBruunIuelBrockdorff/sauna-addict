@@ -1,0 +1,17 @@
+# Cloudflare Pages redirects (301) from old Squarespace URLs
+/home / 301
+/new-page / 301
+/ultimate-sauna-destinations /best-sauna-destinations-copenhagen 301
+/saunagus-sauna-rituals-copenhagen /saunagus-copenhagen 301
+/cookie-policy /privacy-policy 301
+/terms-membership-policy /members 301
+/cart /shop 301
+/shop/bath-body /shop 301
+/shop/skincare /shop 301
+/shop/gift-card /shop 301
+/shop/p/cbd-serum-20-procent /shop 301
+/shop/p/shop/p/cbd-ansigtsolie-5-procent /shop/p/cbd-ansigtsolie-5-procent 301
+/shop/p//shop/p/cbd-ansigtsolie-5-procent /shop/p/cbd-ansigtsolie-5-procent 301
+/experiences /saunagus-copenhagen 301
+/corporate /corporate-sauna-copenhagen 301
+/booking /contact 301
