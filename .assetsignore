@@ -1,0 +1,8 @@
+.git
+.github
+src
+scripts
+docs
+README.md
+wrangler.jsonc
+.assetsignore

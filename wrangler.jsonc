@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static assets: the site is plain HTML in the repo root.
+  "name": "sauna-addict",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
