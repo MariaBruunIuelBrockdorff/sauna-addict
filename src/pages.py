@@ -50,7 +50,7 @@ def home():
     body += '<div class="pad" style="margin-top:-40px;padding-bottom:40px"><div class="wrap"><a class="btn hot" href="#contact">Book a gus</a></div></div>'
     body += split("Saunagus for companies in Copenhagen", [
         "Finding the right sauna venue, coordinating bookings and arranging hosts can be time-consuming. Sauna Addict simplifies the entire process by giving companies access to Copenhagen's most unique sauna destinations through one trusted partner.",
-        "Whether you are looking for weekly employee wellness sessions, leadership retreats or team-building experiences, we create customised solutions that fit your organisation."],
+        "Whether you are looking for weekly employee wellness sessions, leadership retreats or team-building experiences, we create customised solutions that fit your organisation. A full-service package, hosted by some of Denmark's most experienced gus masters."],
         "corporate-sauna", "Colleagues relaxing together in a wooden sauna during a corporate saunagus session",
         btn=("Explore corporate wellness", "/corporate-sauna-copenhagen"))
     body += cards("Experiences for teams, brands and guests",
@@ -335,13 +335,17 @@ def partnerships():
 
 def about():
     p = "/about-us"
-    body = pagehead("A curated community for body & mind",
-                    "Founded in Copenhagen, Sauna Addict combines guided saunagus experiences, Nordic recovery rituals and carefully curated wellness products inspired by Scandinavian bathing culture.")
-    body += split("Bringing people together through heat", [
-        "Sauna Addict was created from a deep appreciation for Nordic sauna culture, recovery rituals and intentional living. What started as a passion for sauna and cold water immersion evolved into a modern wellness universe centered around heat, calm, connection and community.",
-        "Rooted in Copenhagen, we create immersive sauna experiences combining saunagus, breathwork, cold plunges and curated wellness essentials. Every ritual is designed to support the nervous system, encourage recovery and bring people closer to themselves and each other.",
-        "With backgrounds in hospitality, wellness experiences and sauna rituals, Sauna Addict is built around a deep passion for modern Nordic recovery culture." + todo("Maria: kort om dig selv og din baggrund")],
-        "dock-sunset", "Two women on a dock at sunset with mist on the water")
+    body = pagehead("Among Denmark's finest gus masters",
+                    "Sauna Addict is a full-service sauna experience from Copenhagen. Years of experience, the right sauna for every occasion, and one team that takes care of everything.")
+    body += split("We find the sauna. We host the ritual.", [
+        "We are some of Denmark's most experienced gus masters, with many years behind the heat. Companies, brands and private groups book us for events, celebrations and recurring sessions.",
+        "Many people want the very best sauna experience from the start, but don't know where to go, which sauna to choose or who to contact. That is exactly what we do. We find the right sauna for you, often one that normally requires a membership or a hotel stay, and we host the entire ritual.",
+        "Sauna Addict is a full-service package. Venue, gus master, timing and every detail in between: we take care of it all, so you can simply arrive."],
+        "dock-sunset", "Two women on a dock at sunset with mist on the water", btn=("Get in touch", "/contact"))
+    body += split("Larger events and brand experiences", [
+        "Planning a larger event, a product launch or a brand activation? We help you find the right location and build the sauna experience around your brand and your guests.",
+        "Tell us what you have in mind, and we will come back with a proposal."],
+        "techno-gus", "Atmospheric saunagus session with red light", flip=True, cls="warm", btn=("Discuss your event", "/contact"))
     body += cards("What we do", "Four ways into Nordic sauna culture.", [
         ("Saunagus experiences", "Guided sauna rituals, immersive heat therapy sessions and curated wellness experiences across Copenhagen.", ("Private experiences", "/saunagus-copenhagen")),
         ("Private & corporate", "Private sauna events, recovery sessions, team building and modern wellness experiences for brands, hotels and companies.", ("Corporate wellness", "/corporate-sauna-copenhagen")),
@@ -351,8 +355,8 @@ def about():
     body += split("Why Copenhagen", [
         "Copenhagen has become one of Europe's leading sauna destinations, known for its waterfront architecture, cold water immersion culture and modern Scandinavian wellness movement."],
         "floating", "Floating sauna in Copenhagen", flip=True, btn=("Book a sauna experience", "/contact"))
-    return page(p, "About Sauna Addict | Nordic Sauna Experiences in Copenhagen",
-                "Sauna Addict is a Copenhagen-based sauna and wellness platform: guided saunagus, corporate wellness, brand activations and Nordic recovery rituals.",
+    return page(p, "About Sauna Addict | Experienced Gus Masters in Copenhagen",
+                "Sauna Addict: some of Denmark's most experienced gus masters. Full-service saunagus for events, companies, brands and private groups. We find the right sauna and host it all.",
                 body, og_image="dock-sunset", schema=[ORG, crumbs(("Home", "/"), ("About", p))])
 
 
