@@ -266,9 +266,13 @@ def brand():
                 [("Discuss your activation", "#contact"), ("Corporate wellness", "/corporate-sauna-copenhagen")], kicker="Brand Activations", short=True)
     body += split("Why sauna works for brands", [
         "Sauna culture has evolved into a global wellness movement, and Copenhagen is one of its centres. Modern saunagus combines aromatherapy, music, breathwork and heat into an immersive sensory experience.",
-        "For brands in wellness, beauty, fashion, hospitality and lifestyle, a guided sauna ritual creates an intimate, phone-free setting where guests experience the brand rather than just hear about it." + todo("Maria bekræfter vinkel og målgrupper")],
+        "For brands in wellness, beauty, fashion, hospitality and lifestyle, a guided sauna ritual creates an intimate, phone-free setting where guests experience the brand rather than just hear about it."],
         "heat-red", "Guests in a red-lit sauna during an immersive session")
-    body += cards("Formats", "Every activation is designed around your brand, guests and goals." + todo("Maria: formater, kapacitet og cases"), [
+    body += split("Any brief. One team that handles it all.", [
+        "We take on every kind of assignment, from an intimate press ritual to a large-scale brand event.",
+        "We find the right gus master for your event and the right sauna for your guests, and we manage the entire booking based on your wishes. You share the vision. We take care of the rest."],
+        "heat-party", "Immersive saunagus event with coloured light and steam", flip=True, btn=("Discuss your activation", "#contact"))
+    body += cards("Formats", "Every activation is designed around your brand, guests and goals.", [
         ("PR events", "Invite press and creators to a guided sauna ritual hosted around your story."),
         ("Product launches", "Launch skincare, wellness or lifestyle products in the setting they belong to."),
         ("Brand activations", "Branded sauna sessions, scent and sound design, and sampling before and after the sauna."),
