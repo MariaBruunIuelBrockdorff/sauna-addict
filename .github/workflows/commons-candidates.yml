@@ -1,10 +1,15 @@
 name: Commons image candidates
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/commons_candidates.py
-      - uses: actions/upload-artifact@v4
-        with: {name: candidates, path: candidates}
+      - name: Push candidates to review branch (not main)
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git checkout -B claude/project-thread-jdu20g
+          git add -f candidates && git commit -qm "Image candidates for review" && git push -f origin claude/project-thread-jdu20g
