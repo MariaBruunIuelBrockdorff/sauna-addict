@@ -17,7 +17,7 @@ DA_PATHS = {
     "/executive-wellness-copenhagen": "/da/ledelse-og-executive-wellness",
     "/saunagus-copenhagen": "/da/privat-saunagus-koebenhavn",
     "/brand-activations": "/da/brand-activations",
-    "/retreats-events": "/da/retreats-og-firmaevents",
+    "/sauna-events-copenhagen": "/da/saunaevents",
     "/hospitality-partnerships": "/da/hospitality-partnerskaber",
     "/about-us": "/da/om-os",
     "/contact": "/da/kontakt",

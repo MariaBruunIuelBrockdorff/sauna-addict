@@ -26,6 +26,8 @@ REDIRECTS = [
     ("/experiences", "/saunagus-copenhagen"),
     ("/corporate", "/corporate-sauna-copenhagen"),
     ("/booking", "/contact"),
+    ("/retreats-events", "/sauna-events-copenhagen"),
+    ("/da/retreats-og-firmaevents", "/da/saunaevents"),
 ]
 
 NOINDEX = {"/thank-you", "/404"}

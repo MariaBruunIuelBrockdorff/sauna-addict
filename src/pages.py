@@ -1,4 +1,4 @@
-"""Core pages: home, corporate cluster, private, brand activations, retreats, partnerships, about, contact."""
+"""Core pages: home, corporate cluster, private, brand activations, events, partnerships, about, contact."""
 from lib import *
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "Sauna Addict",
@@ -50,7 +50,7 @@ def home():
     body += '<div class="pad" style="margin-top:-40px;padding-bottom:40px"><div class="wrap"><a class="btn hot" href="#contact">Get a proposal</a></div></div>'
     body += split("Saunagus for companies in Copenhagen", [
         "Finding the right sauna venue, coordinating bookings and arranging hosts can be time-consuming. Sauna Addict simplifies the entire process by giving companies access to Copenhagen's most unique sauna destinations through one trusted partner.",
-        "Whether you are looking for weekly employee wellness sessions, leadership retreats or team-building experiences, we create customised solutions that fit your organisation. A full-service package, hosted by some of Denmark's most experienced gus masters."],
+        "Whether you are looking for weekly employee wellness sessions, leadership sessions or team-building experiences, we create customised solutions that fit your organisation. A full-service package, hosted by some of Denmark's most experienced gus masters."],
         "corporate-sauna", "Colleagues relaxing together in a wooden sauna during a corporate saunagus session",
         btn=("Explore corporate wellness", "/corporate-sauna-copenhagen"))
     body += cards("Experiences for teams, brands and guests",
@@ -59,7 +59,7 @@ def home():
         ("Team building", "Meaningful shared experiences that strengthen relationships, communication and company culture.", ("Sauna team building", "/team-building-sauna-copenhagen")),
         ("Leadership & executive sessions", "Focused recovery and reflection sessions for founders, managers and leadership teams.", ("Executive wellness", "/executive-wellness-copenhagen")),
         ("Brand activations & launches", "PR events, product launches and brand activations built around a guided sauna ritual.", ("Brand activations", "/brand-activations")),
-        ("Retreats & group bookings", "Corporate recovery days, retreats and group bookings at selected sauna destinations.", ("Retreats & events", "/retreats-events")),
+        ("Events & group bookings", "Corporate recovery days, company events and group bookings at selected sauna destinations.", ("Events", "/sauna-events-copenhagen")),
         ("Private saunagus", "Birthdays, bachelor and bachelorette parties, anniversaries or simply a memorable day with friends.", ("Private experiences", "/saunagus-copenhagen")),
     ], cls="", anchor="services")
     body += includes("Every experience is a complete ritual", "Not just time inside the sauna. The whole experience around it.",
@@ -95,14 +95,14 @@ def corporate():
     body += split("One contact. Multiple venues.", [
         "Finding the right sauna venue, coordinating bookings and arranging hosts can be time-consuming.",
         "Sauna Addict simplifies the entire process by giving companies access to Copenhagen's most unique sauna destinations through one trusted partner.",
-        "Whether you are looking for weekly employee wellness sessions, leadership retreats or team-building experiences, we create customised solutions that fit your organisation."],
+        "Whether you are looking for weekly employee wellness sessions, leadership sessions or team-building experiences, we create customised solutions that fit your organisation."],
         "wellbeing", "Employees relaxing after a guided sauna session", lead="Why companies choose Sauna Addict.")
     body += cards("Corporate packages",
                   "Choose a fixed format or let us tailor a programme for your organisation." + todo("Maria: navn, varighed, gruppestørrelse og pris pr. pakke"), [
         ("Fixed sauna memberships", "Weekly, bi-weekly or monthly sauna sessions for employees." + todo("Pakkedetaljer mangler"), ("Employee wellbeing", "/employee-wellbeing")),
         ("Team building experiences", "Meaningful experiences designed to strengthen relationships and company culture." + todo("Pakkedetaljer mangler"), ("Sauna team building", "/team-building-sauna-copenhagen")),
         ("Leadership & executive sessions", "Focused recovery and reflection sessions for founders, managers and leadership teams." + todo("Pakkedetaljer mangler"), ("Executive wellness", "/executive-wellness-copenhagen")),
-        ("Wellness & recovery programmes", "Combining sauna, breathwork, cold water therapy and guided recovery practices." + todo("Pakkedetaljer mangler"), ("Corporate recovery days", "/retreats-events")),
+        ("Wellness & recovery programmes", "Combining sauna, breathwork, cold water therapy and guided recovery practices." + todo("Pakkedetaljer mangler"), ("Corporate recovery days", "/sauna-events-copenhagen")),
         ("Client events", "Invite clients or partners to a guided sauna ritual instead of another dinner." + todo("Maria bekræfter"), ("Enquire", "#contact")),
         ("Brand activations", "PR events, product launches and brand activations built around heat and ritual.", ("Brand activations", "/brand-activations")),
     ])
@@ -145,10 +145,10 @@ def teambuilding():
         "steam-house", "Steam rising from a waterfront bathhouse")
     body += split("Team building beyond traditional activities", [
         "Many organisations are searching for alternatives to the standard team-building formula. Employees are increasingly looking for meaningful experiences rather than activities that feel mandatory or overly structured.",
-        "Sauna experiences offer a balance between wellness, social connection and relaxation. Whether it's a team celebration, company retreat or quarterly gathering, sauna creates memorable experiences that employees genuinely enjoy participating in."],
+        "Sauna experiences offer a balance between wellness, social connection and relaxation. Whether it's a team celebration, company event or quarterly gathering, sauna creates memorable experiences that employees genuinely enjoy participating in."],
         "teambuilding-2", "Team sauna session", flip=True, cls="warm")
-    body += split("Corporate retreats and sauna experiences", [
-        "Corporate retreats have evolved significantly over the past decade. Today, organisations are prioritising wellbeing, recovery and meaningful experiences alongside strategy sessions and workshops.",
+    body += split("Workshops, offsites and sauna", [
+        "Today, organisations are prioritising wellbeing, recovery and meaningful experiences alongside strategy sessions and workshops.",
         "Sauna fits naturally into this approach. Many leadership teams use sauna sessions before or after workshops to create space for reflection, idea generation and informal discussions.",
         "The relaxed setting encourages open dialogue and often leads to more productive conversations than those held in traditional meeting rooms."],
         "executive-2", "Quiet moment of reflection after sauna")
@@ -305,30 +305,30 @@ def brand():
                         crumbs(("Home", "/"), ("Brand Activations", p))])
 
 
-def retreats():
-    p = "/retreats-events"
-    body = hero("Retreats, recovery days & group events",
-                "Corporate recovery days, retreats and group bookings at carefully selected sauna destinations in and around Copenhagen.",
+def events():
+    p = "/sauna-events-copenhagen"
+    body = hero("Sauna events, recovery days & group bookings",
+                "Corporate recovery days, company events and group bookings at carefully selected sauna destinations in Copenhagen.",
                 "floating", "Guests about to jump into the sea from a floating sauna",
-                [("Plan a retreat or event", "#contact"), ("Team building", "/team-building-sauna-copenhagen")], kicker="Retreats & Events", short=True)
+                [("Plan an event", "#contact"), ("Team building", "/team-building-sauna-copenhagen")], kicker="Events", short=True)
     body += cards("Formats", "Tailored to your group, goal and season." + todo("Maria: indhold, varighed og priser"), [
         ("Corporate recovery days", "Combining sauna, breathwork, cold water therapy and guided recovery practices into a day away from screens and meeting rooms."),
-        ("Retreats", "Sauna rituals as part of a longer stay, alongside strategy sessions, workshops or simply rest."),
+        ("Company events", "A saunagus as the highlight of a summer party, Christmas event, kick-off or client evening."),
         ("Group bookings", "Saunagus for associations, clubs, networks and larger groups."),
         ("Seasonal events", "Themed sauna sessions through the year." + todo("Maria bekræfter")),
     ], two=True)
     body += split("Why recovery belongs on the agenda", [
-        "Corporate retreats have evolved significantly over the past decade. Today, organisations are prioritising wellbeing, recovery and meaningful experiences alongside strategy sessions and workshops.",
+        "Today, organisations are prioritising wellbeing, recovery and meaningful experiences alongside strategy sessions and workshops.",
         "Many leadership teams use sauna sessions before or after workshops to create space for reflection, idea generation and informal discussions."],
         "nordic-wellness", "Nordic wellness ritual by the sea", cls="warm")
     body += includes("Every experience is a complete ritual", "Not just time inside the sauna. The whole experience around it.",
                      INCLUDED, "cold-plunge", "Cold plunge in Copenhagen")
-    body += enquiry("Plan a retreat or group event", "Tell us about your group, goal and preferred dates.", preselect="Retreat or group booking")
-    return page(p, "Sauna Retreats, Recovery Days & Group Events in Copenhagen | Sauna Addict",
-                "Corporate recovery days, sauna retreats and group bookings in Copenhagen with guided saunagus, breathwork and cold water therapy.",
+    body += enquiry("Plan an event or group booking", LEAD, preselect="Group booking or event")
+    return page(p, "Sauna Events, Recovery Days & Group Bookings in Copenhagen | Sauna Addict",
+                "Sauna events, corporate recovery days and group bookings in Copenhagen with guided saunagus, breathwork and cold water therapy.",
                 body, overlay=True, og_image="floating",
-                schema=[service("Sauna retreats and corporate recovery days", p, "Recovery days, retreats and group sauna events in Copenhagen."),
-                        crumbs(("Home", "/"), ("Retreats & Events", p))])
+                schema=[service("Sauna events and corporate recovery days", p, "Recovery days, company events and group sauna bookings in Copenhagen."),
+                        crumbs(("Home", "/"), ("Events", p))])
 
 
 def partnerships():
@@ -413,4 +413,4 @@ def privacy():
     return page("/privacy-policy", "Privacy & Cookies | Sauna Addict", "How Sauna Addict handles personal data and cookies.", body)
 
 
-PAGES = [home, corporate, teambuilding, wellbeing, executive, private, brand, retreats, partnerships, about, contact, thanks, notfound, privacy]
+PAGES = [home, corporate, teambuilding, wellbeing, executive, private, brand, events, partnerships, about, contact, thanks, notfound, privacy]
