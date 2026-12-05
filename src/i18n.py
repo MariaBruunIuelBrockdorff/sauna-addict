@@ -23,7 +23,7 @@ DA_PATHS = {
     "/contact": "/da/kontakt",
     "/thank-you": "/da/tak",
     "/privacy-policy": "/da/privatlivspolitik",
-    "/members": "/da/klubben",
+    "/best-saunas-scandinavia": "/da/bedste-saunaer-i-norden",
     "/shop": "/da/shop",
     "/sauna-guide": "/da/saunaguide",
     "/sauna-culture": "/da/nordisk-saunakultur",

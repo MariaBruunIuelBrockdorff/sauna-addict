@@ -15,7 +15,7 @@ REDIRECTS = [
     ("/ultimate-sauna-destinations", "/best-sauna-destinations-copenhagen"),
     ("/saunagus-sauna-rituals-copenhagen", "/saunagus-copenhagen"),
     ("/cookie-policy", "/privacy-policy"),
-    ("/terms-membership-policy", "/members"),
+    ("/terms-membership-policy", "/best-saunas-scandinavia"),
     ("/cart", "/shop"),
     ("/shop/bath-body", "/shop"),
     ("/shop/skincare", "/shop"),
@@ -26,6 +26,8 @@ REDIRECTS = [
     ("/experiences", "/saunagus-copenhagen"),
     ("/corporate", "/corporate-sauna-copenhagen"),
     ("/booking", "/contact"),
+    ("/members", "/best-saunas-scandinavia"),
+    ("/da/klubben", "/da/bedste-saunaer-i-norden"),
     ("/retreats-events", "/sauna-events-copenhagen"),
     ("/da/retreats-og-firmaevents", "/da/saunaevents"),
 ]

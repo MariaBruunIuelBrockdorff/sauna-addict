@@ -188,3 +188,8 @@ footer .legal a{display:inline}
 .gallery figure:hover img{transform:scale(1.03)}
 .gallery figure:nth-child(2){margin-top:48px}.gallery figure:nth-child(5){margin-top:48px}
 @media(max-width:700px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery figure:nth-child(n){margin-top:0}}
+.spotgroup{margin-top:48px}
+.spotgroup h3.country{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(28px,3vw,36px);margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.spots .spotno{font-size:13px;letter-spacing:.12em;color:var(--ember);font-weight:700}
+.spots .spotplace{font-size:13px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--woodink)!important;flex:0!important}
+.cards.spots{background:none;border:0;gap:16px}.warm .cards.spots article{background:var(--bg);border:1px solid var(--line)}

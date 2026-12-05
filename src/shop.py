@@ -65,20 +65,69 @@ def product(p):
     return page(path, f"{p['name']} | Sauna Addict", (p["desc"] or p["name"])[:155], body, og_image=p["image"], schema=[ld])
 
 
+# Nordic sauna guide (the Sauna Addict Club). Add a spot to SPOTS to grow the guide;
+# set "article" to the path of a journal article once Maria has written about the place.
+SPOTS = [
+    ("Finland", [
+        dict(name="Löyly", place="Helsinki", article="",
+             text="A sculptural timber sauna on the Hernesaari waterfront, designed by Avanto Architects. Wood-burning and smoke saunas, with the Baltic Sea as your cold plunge."),
+        dict(name="Allas Sea Pool", place="Helsinki", article="",
+             text="Saunas and outdoor pools floating in the harbour next to Market Square, with a seawater pool for the cold dip and views over the city."),
+        dict(name="Rajaportti Sauna", place="Tampere", article="",
+             text="Finland's oldest public sauna still in use, opened in 1906. A wood-heated neighbourhood sauna that shows how the Finns have bathed for generations."),
+    ]),
+    ("Sweden", [
+        dict(name="Arctic Bath", place="Harads, Swedish Lapland", article="",
+             text="A floating spa and hotel on the Lule River, built in a ring of timber around an open cold bath. In winter the river freezes around it."),
+        dict(name="Ribersborgs Kallbadhus", place="Malmö", article="",
+             text="A historic cold bath house on a pier out in the Øresund, dating from 1898. Wood-fired saunas and a ladder straight into the sea, all year round."),
+    ]),
+    ("Norway", [
+        dict(name="SALT", place="Oslo", article="",
+             text="An art and culture venue on the Oslo waterfront, with several saunas, concerts and the fjord right outside."),
+        dict(name="Pust", place="Tromsø", article="",
+             text="A floating sauna in Tromsø harbour, far north of the Arctic Circle. In winter you can sit in the heat and look for the northern lights."),
+    ]),
+    ("Iceland", [
+        dict(name="Sky Lagoon", place="Kópavogur, near Reykjavík", article="",
+             text="A geothermal lagoon with an infinity edge facing the North Atlantic, and a sauna with a large window out to the ocean as part of its bathing ritual."),
+    ]),
+]
+
+
 def members():
-    body = hero("The Sauna Addict Club",
-                "Curated guides, new sauna experiences, member events and stories from the world of Nordic wellness, straight to your inbox.",
-                "community", "Group enjoying a saunagus together in Copenhagen", [("Join the club", "#join")], kicker="The Club", short=True)
-    body += f'''<section class="band pad" id="join"><div class="wrap split"><div><h2>Join the ritual</h2>
-<p class="lead">Receive curated guides, exclusive experiences, product recommendations and stories from the world of Nordic wellness.{todo("Maria: hvilke medlemsfordele gælder nu?")}</p>
+    p = "/best-saunas-scandinavia"
+    body = hero("The best saunas in Scandinavia",
+                "Over the years we have searched the Nordics for the most beautiful, wildest and best sauna spots. This is our guide, so you never end up in the wrong place.",
+                "community", "Group enjoying a saunagus together in Copenhagen",
+                [("Explore the guide", "#guide"), ("Join the club", "#join")], kicker="The Sauna Addict Club", short=True)
+    body += '''<section class="band pad"><div class="wrap split"><div><h2>Handpicked by Sauna Addict</h2>
+<p class="lead">Sauna is how we travel. On family trips and business travel across the Nordics, we seek out the saunas worth the journey: by the sea, on rivers, in harbours and far north under the northern lights.</p>
+<p>Every spot in this guide is chosen for the experience: the setting, the heat, the cold water and the culture around it. We add new places and in-depth articles as we visit them.</p></div>
+<figure><img src="''' + img("floating") + '''" alt="Guests jumping into the sea from a floating sauna" loading="lazy"></figure></div></section>'''
+    sections = ""
+    n = 0
+    items = []
+    for country, spots in SPOTS:
+        arts = ""
+        for s in spots:
+            n += 1
+            more = f'<a class="more" href="{s["article"]}">Read the article →</a>' if s["article"] else ""
+            arts += f'<article><span class="spotno">{n:02d}</span><h3>{e(s["name"])}</h3><p class="spotplace">{e(s["place"])}</p><p>{e(s["text"])}</p>{more}</article>'
+            items.append({"@type": "ListItem", "position": n, "item": {"@type": "TouristAttraction", "name": s["name"], "address": s["place"]}})
+        sections += f'<div class="spotgroup"><h3 class="country">{e(country)}</h3><div class="cards two spots">{arts}</div></div>'
+    body += f'''<section class="band pad warm" id="guide"><div class="wrap"><div class="head"><h2>Our Nordic sauna guide</h2><p>The most beautiful, wildest and best saunas in Finland, Sweden, Norway and Iceland.</p></div>{sections}</div></section>'''
+    body += f'''<section class="band pad" id="join"><div class="wrap split"><div><h2>Join the club</h2>
+<p class="lead">Get new sauna spots, travel articles and stories from the world of Nordic wellness straight to your inbox.</p>
 <form class="news" action="https://formsubmit.co/{EMAIL}" method="POST" data-validate data-msg="Please add your name and a valid email address." novalidate>
 <input type="hidden" name="_subject" value="New Sauna Club sign-up"><input type="hidden" name="_next" value="{SITE}/thank-you"><input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="email" name="email" placeholder="Your email" aria-label="Email" required><button class="btn hot" type="submit">Join</button>
 <span class="formmsg" role="status" style="flex-basis:100%;font-size:14px;color:var(--soft)">We respect your privacy. Unsubscribe any time.</span></form></div>
-<figure><img src="{img("floating")}" alt="Guests jumping into the sea from a floating sauna" loading="lazy"></figure></div></section>'''
-    return page("/members", "The Sauna Addict Club | Nordic Sauna Community in Copenhagen",
-                "Join the Sauna Addict Club for curated sauna guides, new experiences, member events and Nordic wellness inspiration from Copenhagen.",
-                body, overlay=True, og_image="community")
+<figure><img src="{img("cold-plunge")}" alt="Cold plunge after the sauna" loading="lazy"></figure></div></section>'''
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "The best saunas in Scandinavia", "itemListElement": items}
+    return page(p, "The Best Saunas in Scandinavia & the Nordics | Sauna Addict Guide",
+                "Our guide to the most beautiful and wildest saunas in Scandinavia: Finland, Sweden, Norway and Iceland. Handpicked sauna spots by Sauna Addict.",
+                body, overlay=True, og_image="floating", schema=[ld])
 
 
 PAGES = [shop, members] + [(lambda p=p: product(p)) for p in PRODUCTS]
