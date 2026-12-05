@@ -5,6 +5,7 @@ Checkout is not live yet: each product has an empty `pay` field for a Stripe or
 MobilePay payment link. Paste the link there and rebuild to turn on "Buy now".
 """
 from lib import *
+import json, os
 
 PRODUCTS = [
     dict(slug="leave-on-sauna-face-mask", name="Leave On Sauna Face Mask – Niacinamide & Sea Algae", price="219.00", image="p-face-mask", cat="Skincare",
@@ -73,15 +74,17 @@ SPOTS = [
              text="A sculptural timber sauna on the Hernesaari waterfront, designed by Avanto Architects. Wood-burning and smoke saunas, with the Baltic Sea as your cold plunge."),
         dict(name="Allas Sea Pool", place="Helsinki", article="",
              text="Saunas and outdoor pools floating in the harbour next to Market Square, with a seawater pool for the cold dip and views over the city."),
+        dict(name="Kulttuurisauna", place="Helsinki", article="",
+             text="A small, quiet public sauna by the sea in Merihaka, created by two architects as a tribute to the Finnish bathing tradition. Soft, wood-fired heat and a calm, almost meditative mood."),
         dict(name="Rajaportti Sauna", place="Tampere", article="",
              text="Finland's oldest public sauna still in use, opened in 1906. A wood-heated neighbourhood sauna that shows how the Finns have bathed for generations."),
     ]),
     ("Sweden", [
         dict(name="Arctic Bath", place="Harads, Swedish Lapland", article="",
              text="A floating spa and hotel on the Lule River, built in a ring of timber around an open cold bath. In winter the river freezes around it."),
-        dict(name="Lithium Crystal Sauna", place="Skellefteå, northern Sweden", article="/most-scenic-saunas-scandinavia",
+        dict(name="Lithium Crystal Sauna", place="Skellefteå, northern Sweden", article="",
              text="A pink, mirror-clad sauna shaped like a lithium crystal by artists Bigert & Bergström, opened in 2026 in a new climate park on former industrial land. Battery-powered, bookable for private groups."),
-        dict(name="Solar Egg", place="Kiruna, Swedish Lapland", article="/most-scenic-saunas-scandinavia",
+        dict(name="Solar Egg", place="Kiruna, Swedish Lapland", article="",
              text="A golden, egg-shaped sauna by Bigert & Bergström, made as a symbol of Kiruna's move. Back in Kiruna at Tuollavaara, with a heart-shaped wood stove inside. Bookable as a public sauna."),
         dict(name="Ribersborgs Kallbadhus", place="Malmö", article="",
              text="A historic cold bath house on a pier out in the Øresund, dating from 1898. Wood-fired saunas and a ladder straight into the sea, all year round."),
@@ -95,8 +98,17 @@ SPOTS = [
     ("Iceland", [
         dict(name="Sky Lagoon", place="Kópavogur, near Reykjavík", article="",
              text="A geothermal lagoon with an infinity edge facing the North Atlantic, and a sauna with a large window out to the ocean as part of its bathing ritual."),
+        dict(name="Fontana", place="Laugarvatn, Golden Circle", article="",
+             text="Steam baths built over natural hot springs by Lake Laugarvatn, so the steam rising from the ground heats the rooms. Warm pools and the lake for a cold swim."),
     ]),
 ]
+
+
+SPOT_KEYS = {"Löyly": "loyly", "Allas Sea Pool": "allas", "Kulttuurisauna": "kulttuurisauna", "Rajaportti Sauna": "rajaportti",
+             "Arctic Bath": "arcticbath", "Lithium Crystal Sauna": "lithium", "Solar Egg": "solaregg", "Ribersborgs Kallbadhus": "ribersborg",
+             "SALT": "salt", "Pust": "pust", "Sky Lagoon": "skylagoon", "Fontana": "fontana"}
+with open(os.path.join(ROOT, "src", "photo_credits.json"), encoding="utf-8") as _f:
+    CREDITS = json.load(_f)
 
 
 def members():
@@ -116,8 +128,14 @@ def members():
         arts = ""
         for s in spots:
             n += 1
-            more = f'<a class="more" href="{s["article"]}">Read the article →</a>' if s["article"] else ""
-            arts += f'<article><span class="spotno">{n:02d}</span><h3>{e(s["name"])}</h3><p class="spotplace">{e(s["place"])}</p><p>{e(s["text"])}</p>{more}</article>'
+            key = SPOT_KEYS[s["name"]]
+            href = s["article"] or f"/most-scenic-saunas-scandinavia#{key}"
+            cr = CREDITS.get(key)
+            if cr:
+                pic = f'<a class="spotimg" href="{href}"><img src="{img("spot-" + key, 960)}" alt="{e(s["name"])}, {e(s["place"])}" loading="lazy"></a><p class="credit">Photo: <a href="{cr["page"]}" rel="nofollow noopener" target="_blank">{e(cr["artist"])}, {e(cr["license"])}</a></p>'
+            else:
+                pic = f'<a class="spotimg noimg" href="{href}"><span>{e(s["name"])}</span></a>'
+            arts += f'<article>{pic}<span class="spotno">{n:02d}</span><h3><a href="{href}">{e(s["name"])}</a></h3><p class="spotplace">{e(s["place"])}</p><p>{e(s["text"])}</p><a class="more" href="{href}">Read more →</a></article>'
             items.append({"@type": "ListItem", "position": n, "item": {"@type": "TouristAttraction", "name": s["name"], "address": s["place"]}})
         sections += f'<div class="spotgroup"><h3 class="country">{e(country)}</h3><div class="cards two spots">{arts}</div></div>'
     body += f'''<section class="band pad warm" id="guide"><div class="wrap"><div class="head"><h2>Our Nordic sauna guide</h2><p>The most beautiful, wildest and best saunas in Finland, Sweden, Norway and Iceland.</p></div>{sections}</div></section>'''

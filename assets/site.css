@@ -196,3 +196,14 @@ footer .legal a{display:inline}
 .ctabox{background:var(--fjord);color:#fff;padding:28px 30px;margin:40px 0;border-radius:2px}
 .ctabox b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;line-height:1.15;margin-bottom:8px}
 .ctabox p{color:#c9d4d2;margin:0 0 18px}
+.spots article{padding:0 0 24px!important;overflow:hidden}
+.spots article>*:not(.spotimg){margin-left:24px;margin-right:24px}
+.spots .spotimg{display:block;aspect-ratio:3/2;overflow:hidden;background:var(--fjord);margin-bottom:6px}
+.spots .spotimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.spots article:hover .spotimg img{transform:scale(1.04)}
+.spots .spotimg.noimg{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:16px}
+.spots .spotimg.noimg span{font-family:"Instrument Serif",serif;font-size:32px;color:#e9e3d8}
+.spots h3 a{color:inherit;text-decoration:none}
+.credit{font-size:11.5px!important;color:var(--soft)!important;margin-top:0!important;flex:0!important}
+.credit a{color:inherit}
+.prose figure figcaption.credit{margin-top:6px}
