@@ -79,6 +79,8 @@ SPOTS = [
     ("Sweden", [
         dict(name="Arctic Bath", place="Harads, Swedish Lapland", article="",
              text="A floating spa and hotel on the Lule River, built in a ring of timber around an open cold bath. In winter the river freezes around it."),
+        dict(name="Lithium Crystal Sauna", place="Skellefteå, northern Sweden", article="",
+             text="A pink, mirror-clad sauna shaped like a lithium crystal by artists Bigert & Bergström, in a new climate park on former industrial land. Battery-powered, with a warm wooden interior."),
         dict(name="Ribersborgs Kallbadhus", place="Malmö", article="",
              text="A historic cold bath house on a pier out in the Øresund, dating from 1898. Wood-fired saunas and a ladder straight into the sea, all year round."),
     ]),
@@ -103,7 +105,7 @@ def members():
                 [("Explore the guide", "#guide"), ("Join the club", "#join")], kicker="The Sauna Addict Club", short=True)
     body += '''<section class="band pad"><div class="wrap split"><div><h2>Handpicked by Sauna Addict</h2>
 <p class="lead">Sauna is how we travel. On family trips and business travel across the Nordics, we seek out the saunas worth the journey: by the sea, on rivers, in harbours and far north under the northern lights.</p>
-<p>Every spot in this guide is chosen for the experience: the setting, the heat, the cold water and the culture around it. We add new places and in-depth articles as we visit them.</p></div>
+<p>Every spot in this guide is chosen for the experience: the setting, the heat, the cold water and the culture around it. We add new places and in-depth articles as we visit them.</p><a class="btn hot" href="/most-scenic-saunas-scandinavia" style="margin-top:12px">Read: the 11 wildest saunas in the Nordics</a></div>
 <figure><img src="''' + img("floating") + '''" alt="Guests jumping into the sea from a floating sauna" loading="lazy"></figure></div></section>'''
     sections = ""
     n = 0

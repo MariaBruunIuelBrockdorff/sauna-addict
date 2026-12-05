@@ -26,6 +26,7 @@ DA_PATHS = {
     "/best-saunas-scandinavia": "/da/bedste-saunaer-i-norden",
     "/shop": "/da/shop",
     "/sauna-guide": "/da/saunaguide",
+    "/most-scenic-saunas-scandinavia": "/da/de-vildeste-saunaer-i-norden",
     "/sauna-culture": "/da/nordisk-saunakultur",
     "/wellness-recovery": "/da/wellness-og-restitution",
     "/worldwide-sauna-culture": "/da/saunakultur-i-hele-verden",

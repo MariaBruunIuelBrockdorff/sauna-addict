@@ -2,6 +2,53 @@
 from lib import *
 
 ARTICLES = {
+    "/most-scenic-saunas-scandinavia": dict(
+        title="The 11 wildest saunas in the Nordics",
+        seo="The 11 Most Scenic & Wildest Saunas in Scandinavia | Sauna Addict",
+        desc="Our pick of the 11 most scenic and wildest saunas in Scandinavia and the Nordics: from Helsinki's waterfront to the Lule River, the Arctic harbour of Tromsø and Iceland's geothermal lagoons.",
+        dek="From the Baltic Sea to the Arctic Circle: the eleven saunas we think are worth the journey.",
+        image="dock-sunset", cat="Nordic sauna guide",
+        blocks=[
+            ("p", "Sauna is how we travel. On family trips and business travel across the Nordics, we plan the route around the heat: a harbour sauna before a meeting, a river spa at the end of a long drive north, a geothermal bath on a stopover in Iceland."),
+            ("p", "Over the years we have tried many. These are the eleven we keep coming back to, chosen for the setting, the quality of the heat and the cold water waiting outside. We will visit each of them again and write in more depth along the way."),
+            ("h2", "1. Löyly, Helsinki, Finland"),
+            ("p", "If you only have one evening in Helsinki, spend it here. Löyly sits on the Hernesaari waterfront, wrapped in a faceted timber shell designed by Avanto Architects. Inside are wood-burning saunas and a traditional smoke sauna, and outside the Baltic Sea is your cold plunge, also in winter. Come for the heat, stay for the terrace and the light over the water."),
+            ("facts", [("Where", "Hernesaari, Helsinki"), ("Best for", "A city sauna with real sea swimming")]),
+            ("h2", "2. Allas Sea Pool, Helsinki, Finland"),
+            ("p", "Right in the harbour next to Market Square, Allas floats between the ferries and the old town. Saunas, warm outdoor pools and a seawater pool for the cold dip make it the easiest way to feel Finnish sauna culture in the middle of a city day. Go at dusk, when the harbour lights come on."),
+            ("facts", [("Where", "South Harbour, Helsinki"), ("Best for", "Sauna between meetings and sightseeing")]),
+            ("h2", "3. Kulttuurisauna, Helsinki, Finland"),
+            ("p", "A small, quiet public sauna by the sea in Merihaka, created by two architects as a love letter to the Finnish bathing tradition. The wood-fired heat is soft and deep, and the mood is calm and almost meditative. This is the place to understand why Finns treat sauna as something close to sacred."),
+            ("facts", [("Where", "Merihaka, Helsinki"), ("Best for", "A slow, quiet sauna ritual")]),
+            ("h2", "4. Rajaportti Sauna, Tampere, Finland"),
+            ("p", "Finland's oldest public sauna still in use, opened in 1906 in the Pispala district. No design statement, no spa menu: just a wood-heated sauna, a yard to cool off in and locals who have bathed here for decades. Tampere calls itself the sauna capital of the world, and Rajaportti is the reason to believe it."),
+            ("facts", [("Where", "Pispala, Tampere"), ("Best for", "Authentic, old-school Finnish sauna")]),
+            ("h2", "5. Arctic Bath, Harads, Sweden"),
+            ("p", "Far up in Swedish Lapland, Arctic Bath rests on the Lule River in a ring of timber that looks like a gathering of floating logs. In summer it floats, in winter the river freezes around it. Saunas, an open cold bath in the centre and silence all around. The wildest sauna on our list, and the one we dream about most."),
+            ("facts", [("Where", "Lule River, Harads, Swedish Lapland"), ("Best for", "A once-in-a-lifetime sauna stay")]),
+            ("h2", "6. Lithium Crystal Sauna, Skellefteå, Sweden"),
+            ("p", "The newest and boldest sauna on our list. Artist duo Bigert & Bergström shaped it after a lithium crystal and clad it in pink, mirror-polished steel that reflects the forest, the river and the sky. It stands in WasteLand, a new climate park on former industrial land in Skellefteå, and runs on batteries, including used electric car batteries. Inside it is all warm wood, stone and hexagonal benches. Art, climate and heat in one."),
+            ("facts", [("Where", "WasteLand climate park, Skellefteå"), ("Best for", "Sauna as art and design")]),
+            ("h2", "7. Ribersborgs Kallbadhus, Malmö, Sweden"),
+            ("p", "Just across the bridge from Copenhagen, this cold bath house from 1898 stands on a pier out in the Øresund. Wood-fired saunas, wooden decks and a ladder straight into the sea all year round. Easy to reach, full of character and a perfect day trip for anyone in Copenhagen."),
+            ("facts", [("Where", "Ribersborg beach, Malmö"), ("Best for", "A historic sea bath close to Copenhagen")]),
+            ("h2", "8. SALT, Oslo, Norway"),
+            ("p", "Part sauna, part art and culture venue on the Oslo waterfront. SALT mixes several saunas with concerts, talks and food, and the fjord is right outside for the cold dip. It feels less like a spa and more like a festival built around heat, which is exactly why we love it."),
+            ("facts", [("Where", "Oslo waterfront"), ("Best for", "Sauna with culture and a crowd")]),
+            ("h2", "9. Pust, Tromsø, Norway"),
+            ("p", "A floating sauna in Tromsø harbour, far north of the Arctic Circle. In winter the sun barely rises, and you sit in the heat looking out over the dark water and the mountains, hoping for the northern lights. Then you climb down into the Arctic sea. Few sauna moments feel more Nordic than this."),
+            ("facts", [("Where", "Tromsø harbour"), ("Best for", "Northern lights and Arctic water")]),
+            ("h2", "10. Sky Lagoon, Kópavogur, Iceland"),
+            ("p", "Just outside Reykjavík, Sky Lagoon opens onto the North Atlantic with a geothermal lagoon and an infinity edge that seems to spill into the ocean. The sauna is part of a bathing ritual that moves between warm water, cold plunge, heat and steam, with a huge window looking out over the sea."),
+            ("facts", [("Where", "Kópavogur, near Reykjavík"), ("Best for", "A full ritual on an Iceland stopover")]),
+            ("h2", "11. Fontana, Laugarvatn, Iceland"),
+            ("p", "On the Golden Circle, by Lake Laugarvatn, Fontana's steam baths are built over natural hot springs, so the steam rising from the ground heats the rooms. Warm pools, the lake for a cold swim, and a long Icelandic tradition of bathing in the earth's own heat."),
+            ("facts", [("Where", "Laugarvatn, Golden Circle"), ("Best for", "Natural geothermal steam on a road trip")]),
+            ("h2", "Plan your own sauna journey"),
+            ("p", "We keep adding new places to our Nordic sauna guide as we travel. Join the Sauna Addict Club to get new spots and articles first, and if you want the same quality closer to home, we can arrange a guided saunagus in Copenhagen for your team or group."),
+        ],
+        related=["/best-sauna-destinations-copenhagen", "/worldwide-sauna-culture", "/sauna-culture"]),
+
     "/sauna-culture": dict(
         title="Nordic Sauna Culture in Copenhagen",
         seo="Nordic Sauna Culture in Copenhagen: Saunagus, Cold Plunges & Bathing Traditions",
@@ -230,7 +277,7 @@ def guide():
     p = "/sauna-guide"
     body = pagehead("The Sauna Guide",
                     "Nordic sauna culture, cold plunges, contrast therapy, breathwork, recovery rituals and the best sauna destinations in Copenhagen.")
-    order = ["/best-sauna-destinations-copenhagen", "/why-copenhagen-became-europes-sauna-capital", "/the-hottest-sauna-sessions-in-copenhagen-right-now",
+    order = ["/most-scenic-saunas-scandinavia", "/best-sauna-destinations-copenhagen", "/why-copenhagen-became-europes-sauna-capital", "/the-hottest-sauna-sessions-in-copenhagen-right-now",
              "/sauna-culture", "/wellness-recovery", "/the-rise-of-nordic-recovery-culture",
              "/why-young-people-are-obsessed-with-saunagus", "/worldwide-sauna-culture"]
     body += teasers("Latest guides", "Created as an editorial wellness platform, the guide combines Scandinavian bathing traditions with modern recovery culture.", [teaser(x) for x in order])
