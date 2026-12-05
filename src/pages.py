@@ -264,14 +264,28 @@ def brand():
                 "PR events, product launches and brand activations built around a curated sauna ritual. A setting people remember, photograph and talk about.",
                 "techno-gus", "Atmospheric saunagus session with red light in Copenhagen",
                 [("Discuss your activation", "#contact"), ("Corporate wellness", "/corporate-sauna-copenhagen")], kicker="Brand Activations", short=True)
+    body += grid4("We handle the entire activation", "From the first idea to the last guest leaving. You share the vision, we take care of everything else.", [
+        ("The right location", "We find the perfect setting for your brand, including unique Copenhagen saunas that normally require a membership or a hotel stay."),
+        ("The right gus master", "Some of Denmark's most experienced gus masters, matched to your audience and the mood of your event."),
+        ("Concept & ritual", "Scent, sound, story and flow designed around your brand and products."),
+        ("Production on the day", "Set-up, styling, sampling, goodie bags, booking and coordination. Your team simply shows up."),
+    ], cls="")
+    gal = [("ba-goodiebags", "Branded tote bags with towels ready for guests at a seaside sauna activation"),
+           ("ba-skincare", "Skincare products styled on a plinth at a sauna brand event"),
+           ("ba-towels", "Striped branded sauna towels stacked by the water"),
+           ("ba-juices", "Fresh juices with custom event labels served after the sauna"),
+           ("ba-oils", "Sauna aroma oils on a towel overlooking the sea"),
+           ("ba-towels-drinks", "Functional drinks and a branded towel on a wooden sauna bench")]
+    figs = "".join(f'<figure><img src="{img(k, 1000)}" alt="{e(a)}" loading="lazy"></figure>' for k, a in gal)
+    body += f'''<section class="band pad warm"><div class="wrap"><div class="head"><h2>Selected activations</h2><p>Brand moments we have created around heat, water and ritual: branded towels, sampling, curated products and details guests take home.</p></div><div class="gallery">{figs}</div></div></section>'''
+    body += split("Any brief. One team that handles it all.", [
+        "We take on every kind of assignment, from an intimate press ritual to a large-scale brand event.",
+        "We find the right location for your brand, the right gus master for your guests, and we manage the entire booking based on your wishes. You share the vision. We take care of the rest."],
+        "heat-party", "Immersive saunagus event with coloured light and steam", flip=True, btn=("Discuss your activation", "#contact"))
     body += split("Why sauna works for brands", [
         "Sauna culture has evolved into a global wellness movement, and Copenhagen is one of its centres. Modern saunagus combines aromatherapy, music, breathwork and heat into an immersive sensory experience.",
         "For brands in wellness, beauty, fashion, hospitality and lifestyle, a guided sauna ritual creates an intimate, phone-free setting where guests experience the brand rather than just hear about it."],
         "heat-red", "Guests in a red-lit sauna during an immersive session")
-    body += split("Any brief. One team that handles it all.", [
-        "We take on every kind of assignment, from an intimate press ritual to a large-scale brand event.",
-        "We find the right gus master for your event and the right sauna for your guests, and we manage the entire booking based on your wishes. You share the vision. We take care of the rest."],
-        "heat-party", "Immersive saunagus event with coloured light and steam", flip=True, btn=("Discuss your activation", "#contact"))
     body += cards("Formats", "Every activation is designed around your brand, guests and goals.", [
         ("PR events", "Invite press and creators to a guided sauna ritual hosted around your story."),
         ("Product launches", "Launch skincare, wellness or lifestyle products in the setting they belong to."),
@@ -280,8 +294,8 @@ def brand():
     ], cls="warm", two=True)
     body += steps("How we work", "From idea to a finished experience.", [
         ("Brief", "Tell us about the brand, guests, timing and what success looks like."),
-        ("Concept", "We propose venue, ritual, sauna master and the flow of the event."),
-        ("Execution", "We coordinate venue and host on the day, so you can focus on your guests."),
+        ("Concept", "We find the right location and propose ritual, gus master and the flow of the event."),
+        ("Execution", "We handle booking, set-up and hosting on the day, so you can focus on your guests."),
     ], cls="")
     body += enquiry("Discuss your brand activation", "Share your idea, guest count and preferred dates.", preselect="Brand activation / PR event / product launch")
     return page(p, "Sauna Brand Activations, PR Events & Product Launches in Copenhagen | Sauna Addict",

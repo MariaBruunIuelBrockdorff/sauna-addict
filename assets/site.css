@@ -182,3 +182,9 @@ footer .legal a{display:inline}
 .nav .langsw:hover{text-decoration:none;background:rgba(255,255,255,.12)}
 @media(max-width:1100px){.nav .langsw{display:inline-block}.nav.open .langsw{display:block}}
 @media(max-width:560px){.nav .langsw{display:none}.nav.open .langsw{display:block}}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.gallery figure{margin:0;overflow:hidden}
+.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .6s ease}
+.gallery figure:hover img{transform:scale(1.03)}
+.gallery figure:nth-child(2){margin-top:48px}.gallery figure:nth-child(5){margin-top:48px}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery figure:nth-child(n){margin-top:0}}
