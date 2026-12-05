@@ -11,6 +11,7 @@ ARTICLES = {
         blocks=[
             ("p", "Sauna is how we travel. On family trips and business travel across the Nordics, we plan the route around the heat: a harbour sauna before a meeting, a river spa at the end of a long drive north, a geothermal bath on a stopover in Iceland."),
             ("p", "Over the years we have tried many. These are the twelve we keep coming back to, chosen for the setting, the quality of the heat and the cold water waiting outside. We will visit each of them again and write in more depth along the way."),
+            ("cta",),
             ("h2", "1. Löyly, Helsinki, Finland"),
             ("p", "If you only have one evening in Helsinki, spend it here. Löyly sits on the Hernesaari waterfront, wrapped in a faceted timber shell designed by Avanto Architects. Inside are wood-burning saunas and a traditional smoke sauna, and outside the Baltic Sea is your cold plunge, also in winter. Come for the heat, stay for the terrace and the light over the water."),
             ("facts", [("Where", "Hernesaari, Helsinki"), ("Best for", "A city sauna with real sea swimming")]),
@@ -29,6 +30,7 @@ ARTICLES = {
             ("h2", "6. Lithium Crystal Sauna, Skellefteå, Sweden"),
             ("p", "The newest and boldest sauna on our list. Artist duo Bigert & Bergström shaped it after a lithium crystal and clad it in pink, mirror-polished steel that reflects the forest, the river and the sky. It opened in May 2026 in WasteLand, a new climate park on former industrial land in Skellefteå, and runs on batteries, including used electric car batteries. Inside it is all warm wood, stone and hexagonal benches, and private groups of up to 12 can book it. Art, climate and heat in one."),
             ("facts", [("Where", "WasteLand climate park, Skellefteå"), ("Best for", "Sauna as art and design")]),
+            ("cta",),
             ("h2", "7. Solar Egg, Kiruna, Sweden"),
             ("p", "A golden egg in the far north. Bigert & Bergström created the Solar Egg as a symbol of Kiruna, the mining town that is moving its whole centre to make way for the mine. Its gold-plated steel shell reflects the snow, the sky and the town, and inside a wood-burning stove shaped like a human heart warms the room. After years of travelling, it is back home in Kiruna, at Tuollavaara with a view over the city, and can be booked as a public sauna."),
             ("facts", [("Where", "Tuollavaara, Kiruna, Swedish Lapland"), ("Best for", "Art, Arctic light and a story you will retell")]),
@@ -52,6 +54,7 @@ ARTICLES = {
             ("facts", [("Where", "Stockholm archipelago (private)"), ("Best for", "Inspiration")]),
             ("h2", "Plan your own sauna journey"),
             ("p", "We keep adding new places to our Nordic sauna guide as we travel. Join the Sauna Addict Club to get new spots and articles first, and if you want the same quality closer to home, we can arrange a guided saunagus in Copenhagen for your team or group."),
+            ("cta",),
         ],
         related=["/best-sauna-destinations-copenhagen", "/worldwide-sauna-culture", "/sauna-culture"]),
 
@@ -249,6 +252,8 @@ def _blocks(blocks):
             out += f"<blockquote>{e(b[1])}</blockquote>"
         elif t == "img":
             out += f'<figure><img src="{img(b[1])}" alt="{e(b[2])}" loading="lazy"></figure>'
+        elif t == "cta":
+            out += cta_box()
         elif t == "facts":
             out += '<dl class="facts">' + "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in b[1]) + "</dl>"
     return out

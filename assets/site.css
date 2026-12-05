@@ -193,3 +193,6 @@ footer .legal a{display:inline}
 .spots .spotno{font-size:13px;letter-spacing:.12em;color:var(--ember);font-weight:700}
 .spots .spotplace{font-size:13px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--woodink)!important;flex:0!important}
 .cards.spots{background:none;border:0;gap:16px}.warm .cards.spots article{background:var(--bg);border:1px solid var(--line)}
+.ctabox{background:var(--fjord);color:#fff;padding:28px 30px;margin:40px 0;border-radius:2px}
+.ctabox b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;line-height:1.15;margin-bottom:8px}
+.ctabox p{color:#c9d4d2;margin:0 0 18px}

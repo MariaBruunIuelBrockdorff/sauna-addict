@@ -257,7 +257,7 @@ TYPES = ["Corporate wellness (recurring sessions)", "Team building", "Corporate 
 WHERE = ["One of your partner saunas in Copenhagen", "Close to our office or address", "Not sure yet, please recommend"]
 
 
-LEAD = "Tell us how many you are, when you would like a gus and what kind of event it is. We come back with a proposal for price, location and facilities."
+LEAD = "Tell us how many you are, when you would like a gus and what kind of event it is. You can book a sauna in your own area: we recommend the one that suits you best and come back with a proposal for price, location and facilities."
 
 
 def enquiry(h2="Get a proposal for your gus", lead=LEAD, preselect=None, anchor="contact"):
@@ -267,6 +267,7 @@ def enquiry(h2="Get a proposal for your gus", lead=LEAD, preselect=None, anchor=
     <div>
       <h2>{e(h2)}</h2>
       <p class="lead" style="margin-top:20px">{lead}</p>
+      <p class="direct"><b>Anywhere in Denmark or the Nordics.</b> Tell us your area, and we recommend the best sauna near you.</p>
       <p class="direct">Free and non-binding. We reply within two working days.</p>
       <p class="direct">Prefer to write or call?<br><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="tel:{PHONE_TEL}">{PHONE}</a></p>
     </div>
@@ -278,6 +279,7 @@ def enquiry(h2="Get a proposal for your gus", lead=LEAD, preselect=None, anchor=
       <label class="full">Type of event<select name="type">{opts}</select></label>
       <label>Approx. number of people<input name="group_size" inputmode="numeric" placeholder="e.g. 12"></label>
       <label>When would you like your gus?<input name="when" placeholder="e.g. a Friday afternoon in March"></label>
+      <label class="full">Area / city<input name="area" placeholder="e.g. Aarhus, North Zealand, Gothenburg"></label>
       <label>Name<input name="name" autocomplete="name" required></label>
       <label>Company<input name="company" autocomplete="organization" placeholder="Optional"></label>
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
@@ -288,6 +290,22 @@ def enquiry(h2="Get a proposal for your gus", lead=LEAD, preselect=None, anchor=
     </form>
   </div>
 </section>'''
+
+
+CTA_H = "Book a saunagus for your team or event in a unique sauna"
+CTA_P = "We book the sauna and the gus master for you. Guided saunagus for companies and private events in unique saunas in Denmark and across the Nordics, or in a sauna near you. Tell us how many you are and when, and we come back with a proposal."
+
+
+def cta_box():
+    return f'<aside class="ctabox"><b>{e(CTA_H)}</b><p>{e(CTA_P)}</p><a class="btn hot" href="/contact#form">Get a proposal</a></aside>'
+
+
+def cta_band():
+    return f'''<section class="band pad cold"><div class="wrap split" style="align-items:center"><div><h2>{e(CTA_H)}</h2><p class="lead">{e(CTA_P)}</p></div><div><a class="btn hot" href="/contact#form">Get a proposal</a> <a class="btn ghost" href="/corporate-sauna-copenhagen">Corporate wellness</a></div></div></section>'''
+
+
+def guide_strip(cls="warm"):
+    return f'''<section class="band pad {cls}"><div class="wrap split" style="align-items:center"><div><h2>We know the best saunas in Denmark and the Nordics</h2><p class="lead">Over the years we have found the most beautiful and unique saunas across the Nordics. That knowledge is what we bring to every booking: we find the right sauna for your group and book it, together with the gus master.</p></div><div><a class="btn hot" href="/contact#form">Get a proposal</a> <a class="btn ghost" href="/best-saunas-scandinavia">See our sauna guide</a></div></div></section>'''
 
 
 def related(items, h2="Related reading", cls="warm"):

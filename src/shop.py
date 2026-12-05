@@ -102,9 +102,9 @@ SPOTS = [
 def members():
     p = "/best-saunas-scandinavia"
     body = hero("The best saunas in Scandinavia",
-                "Over the years we have searched the Nordics for the most beautiful, wildest and best sauna spots. This is our guide, so you never end up in the wrong place.",
+                "Over the years we have found the most beautiful, wildest and best saunas in the Nordics. Explore our guide, or let us arrange a guided saunagus for your company or private event in a unique sauna in Denmark or the Nordics.",
                 "community", "Group enjoying a saunagus together in Copenhagen",
-                [("Explore the guide", "#guide"), ("Join the club", "#join")], kicker="The Sauna Addict Club", short=True)
+                [("Get a proposal", "/contact#form"), ("Explore the guide", "#guide")], kicker="The Sauna Addict Club", short=True)
     body += '''<section class="band pad"><div class="wrap split"><div><h2>Handpicked by Sauna Addict</h2>
 <p class="lead">Sauna is how we travel. On family trips and business travel across the Nordics, we seek out the saunas worth the journey: by the sea, on rivers, in harbours and far north under the northern lights.</p>
 <p>Every spot in this guide is chosen for the experience: the setting, the heat, the cold water and the culture around it. We add new places and in-depth articles as we visit them.</p><a class="btn hot" href="/most-scenic-saunas-scandinavia" style="margin-top:12px">Read: the 12 wildest saunas in the Nordics</a></div>
@@ -121,6 +121,7 @@ def members():
             items.append({"@type": "ListItem", "position": n, "item": {"@type": "TouristAttraction", "name": s["name"], "address": s["place"]}})
         sections += f'<div class="spotgroup"><h3 class="country">{e(country)}</h3><div class="cards two spots">{arts}</div></div>'
     body += f'''<section class="band pad warm" id="guide"><div class="wrap"><div class="head"><h2>Our Nordic sauna guide</h2><p>The most beautiful, wildest and best saunas in Finland, Sweden, Norway and Iceland.</p></div>{sections}</div></section>'''
+    body += cta_band()
     body += f'''<section class="band pad" id="join"><div class="wrap split"><div><h2>Join the club</h2>
 <p class="lead">Get new sauna spots, travel articles and stories from the world of Nordic wellness straight to your inbox.</p>
 <form class="news" action="https://formsubmit.co/{EMAIL}" method="POST" data-validate data-msg="Please add your name and a valid email address." novalidate>

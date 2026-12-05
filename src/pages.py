@@ -66,7 +66,7 @@ def home():
                      INCLUDED, "sea-dip", "Sea dip from a waterfront sauna in Copenhagen")
     body += split("Saunas you can't usually book", [
         "We collaborate with unique saunas in Copenhagen where you would normally need a membership or a hotel room to use the sauna. Through Sauna Addict, your team or group gets access on the day and time that suits you.",
-        "Tell us where your team or group is based, and we will recommend the best sauna near you. Every venue is chosen for atmosphere, direct access to cold water and premium facilities."],
+        "Tell us where your team or group is based, anywhere in Denmark or the Nordics, and we will recommend the best sauna near you. Every venue is chosen for atmosphere, direct access to cold water and premium facilities."],
         "floating", "Guests jumping into the sea from a floating sauna in Copenhagen", flip=True, cls="warm", btn=("Book a gus", "#contact"))
     body += grid4("Hospitality partnerships",
                   "We bring curated sauna rituals to existing venues rather than running our own.", [
@@ -75,7 +75,9 @@ def home():
         ("Sauna clubs", "Guest sauna masters and themed sessions."),
         ("Event agencies", "A ready-made sauna concept for your client events."),
     ], cls="")
+    body += guide_strip()
     body += teasers("From the journal", "Guides to Nordic sauna culture, recovery and the best saunas in Copenhagen.", [
+        ("The 12 wildest saunas in the Nordics", "From the Baltic Sea to the Arctic Circle: the saunas worth the journey.", "/most-scenic-saunas-scandinavia", "dock-sunset"),
         ("Best sauna destinations in Copenhagen", "Our curated guide to the city's waterfront saunas.", "/best-sauna-destinations-copenhagen", "ladder"),
         ("Why Copenhagen became Europe's sauna capital", "Waterfront living, Nordic wellness and immersive rituals.", "/why-copenhagen-became-europes-sauna-capital", "floating"),
         ("Sauna team building", "A different way to connect your team.", "/team-building-sauna-copenhagen", "teambuilding"),
@@ -122,6 +124,7 @@ def corporate():
         ("We handle the rest", "Booking, host and ritual. Your team simply shows up."),
     ])
     body += teasers("Read more about corporate sauna", "Ideas and arguments for bringing sauna into your workplace.", CORP_JOURNAL)
+    body += guide_strip()
     body += enquiry("Get a proposal for your team", LEAD,
                     preselect="Corporate wellness (recurring sessions)")
     return page(p, "Corporate Wellness & Saunagus for Companies in Copenhagen | Sauna Addict",
@@ -345,6 +348,7 @@ def partnerships():
     body += split("What a partnership can include", [
         "<ul class='checks'><li><div><b>Guided saunagus sessions</b>Experienced sauna masters running rituals at your venue.</div></li><li><div><b>Corporate and private groups</b>We bring groups to partner venues through our corporate and private experiences.</div></li><li><div><b>Events and activations</b>Themed sessions, brand activations and seasonal events.</div></li></ul>" + todo("Maria bekræfter punkterne")],
         "scandic", "Nordic spa sauna by the coast", cls="warm")
+    body += guide_strip("")
     body += enquiry("Become a partner venue", "Tell us about your venue and what you have in mind.", preselect="Hospitality partnership")
     return page(p, "Hospitality Partnerships | Saunagus for Hotels & Wellness Venues | Sauna Addict",
                 "Partner with Sauna Addict: guided saunagus and sauna events for hotels, wellness facilities, sauna clubs and event agencies in Copenhagen.",
