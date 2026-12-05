@@ -257,16 +257,17 @@ TYPES = ["Corporate wellness (recurring sessions)", "Team building", "Corporate 
 WHERE = ["One of your partner saunas in Copenhagen", "Close to our office or address", "Not sure yet, please recommend"]
 
 
-def enquiry(h2="Book a gus",
-            lead="Choose what, where and when. We confirm venue and gus master, and you are booked.",
-            preselect=None, anchor="contact"):
+LEAD = "Tell us how many you are, when you would like a gus and what kind of event it is. We come back with a proposal for price, location and facilities."
+
+
+def enquiry(h2="Get a proposal for your gus", lead=LEAD, preselect=None, anchor="contact"):
     opts = "".join(f'<option{" selected" if t == preselect else ""}>{e(t)}</option>' for t in TYPES)
-    wopts = "".join(f"<option>{e(w)}</option>" for w in WHERE)
     return f'''<section class="band pad cold" id="{anchor}">
   <div class="wrap contact">
     <div>
       <h2>{e(h2)}</h2>
       <p class="lead" style="margin-top:20px">{lead}</p>
+      <p class="direct">Free and non-binding. We reply within two working days.</p>
       <p class="direct">Prefer to write or call?<br><a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="tel:{PHONE_TEL}">{PHONE}</a></p>
     </div>
     <form class="enq" action="https://formsubmit.co/{EMAIL}" method="POST" data-validate data-msg="Please add your name and a valid email address." novalidate>
@@ -274,19 +275,16 @@ def enquiry(h2="Book a gus",
       <input type="hidden" name="_next" value="{SITE}/thank-you">
       <input type="hidden" name="_template" value="table">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="full">Type of event<select name="type">{opts}</select></label>
+      <label>Approx. number of people<input name="group_size" inputmode="numeric" placeholder="e.g. 12"></label>
+      <label>When would you like your gus?<input name="when" placeholder="e.g. a Friday afternoon in March"></label>
       <label>Name<input name="name" autocomplete="name" required></label>
-      <label>Company<input name="company" autocomplete="organization"></label>
+      <label>Company<input name="company" autocomplete="organization" placeholder="Optional"></label>
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
       <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-      <label>Type of experience<select name="type">{opts}</select></label>
-      <label>Group size<input name="group_size" inputmode="numeric" placeholder="e.g. 12"></label>
-      <label class="full">Where<select name="where">{wopts}</select></label>
-      <label>Preferred date<input name="date" type="date"></label>
-      <label>Preferred time<input name="time" placeholder="e.g. 16:00, or every Friday morning"></label>
-      <label class="chk full"><input type="checkbox" name="same_gus_master" value="yes"> We would like the same gus master every time</label>
-      <label class="full">Message<textarea name="message" placeholder="Occasion, goals, budget or anything else we should know"></textarea></label>
+      <label class="full">Anything else?<textarea name="message" placeholder="Wishes for location, the same gus master every time, budget or anything else"></textarea></label>
       <label class="chk full"><input type="checkbox" name="consent" value="yes" required> I agree that Sauna Addict may use my details to answer this enquiry. See our <a href="/privacy-policy">privacy policy</a>.</label>
-      <div class="formfoot"><button class="btn hot" type="submit">Send booking request</button><span class="formnote formmsg" role="status">We reply within two working days.</span></div>
+      <div class="formfoot"><button class="btn hot" type="submit">Get a proposal</button><span class="formnote formmsg" role="status">Free and non-binding.</span></div>
     </form>
   </div>
 </section>'''

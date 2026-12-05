@@ -42,12 +42,12 @@ def home():
 <div><b>The best gus masters.</b><span>Guaranteed quality, and the same gus master every time if you wish.</span></div>
 <div><b>Your day, your time.</b><span>Book freely on the day and time that suits you, near you or at a partner sauna.</span></div>
 </div></section>'''
-    body += steps("Book a gus in three steps", "No membership, no hotel stay. Just tell us when.", [
+    body += steps("Book a gus in three steps", "No membership, no hotel stay. Just send an enquiry.", [
         ("Choose the experience", "Corporate session, team building, client event or a private gus for your group."),
-        ("Choose where and when", "One of our partner saunas in Copenhagen or close to you, on the day and time you prefer."),
-        ("We confirm and host", "We book the sauna and your gus master. You arrive, warm up and dip into the sea."),
+        ("Tell us when and how many", "The day and time you prefer, and roughly how many you are. We find the right sauna near you."),
+        ("Get your proposal", "We send price, location and facilities. When you say yes, we book the sauna and your gus master."),
     ], cls="")
-    body += '<div class="pad" style="margin-top:-40px;padding-bottom:40px"><div class="wrap"><a class="btn hot" href="#contact">Book a gus</a></div></div>'
+    body += '<div class="pad" style="margin-top:-40px;padding-bottom:40px"><div class="wrap"><a class="btn hot" href="#contact">Get a proposal</a></div></div>'
     body += split("Saunagus for companies in Copenhagen", [
         "Finding the right sauna venue, coordinating bookings and arranging hosts can be time-consuming. Sauna Addict simplifies the entire process by giving companies access to Copenhagen's most unique sauna destinations through one trusted partner.",
         "Whether you are looking for weekly employee wellness sessions, leadership retreats or team-building experiences, we create customised solutions that fit your organisation. A full-service package, hosted by some of Denmark's most experienced gus masters."],
@@ -122,7 +122,7 @@ def corporate():
         ("We handle the rest", "Booking, host and ritual. Your team simply shows up."),
     ])
     body += teasers("Read more about corporate sauna", "Ideas and arguments for bringing sauna into your workplace.", CORP_JOURNAL)
-    body += enquiry("Book a gus for your team", "Choose what, where and when. We confirm sauna and gus master.",
+    body += enquiry("Get a proposal for your team", LEAD,
                     preselect="Corporate wellness (recurring sessions)")
     return page(p, "Corporate Wellness & Saunagus for Companies in Copenhagen | Sauna Addict",
                 "Saunagus for companies in Copenhagen: recurring employee sauna sessions, team building, leadership sessions and recovery programmes. One contact, multiple venues.",
@@ -215,7 +215,7 @@ def executive():
         "mirror", "Guest preparing for a sauna session", btn=("Book a leadership session", "#contact"))
     body += teasers("Related reading", "More on sauna at work.", [CORP_JOURNAL[0], CORP_JOURNAL[1],
         ("Corporate wellness", "Tailor-made sauna programmes for companies.", "/corporate-sauna-copenhagen", "corporate-sauna")], cls="warm")
-    body += enquiry("Book a leadership or executive session", "For founders, managers and leadership teams. Tell us what you need.", preselect="Leadership & executive session")
+    body += enquiry("Plan a leadership or executive session", "For founders, managers and leadership teams. Tell us what you need.", preselect="Leadership & executive session")
     return page(p, "Executive Wellness & Leadership Sauna Sessions in Copenhagen | Sauna Addict",
                 "Sauna, breathwork and cold water sessions for founders, managers and leadership teams in Copenhagen. Recovery, reflection and better conversations.",
                 body, og_image="executive", schema=[service("Leadership and executive sauna sessions", p, "Recovery and reflection sauna sessions for leadership teams in Copenhagen."),
@@ -366,8 +366,8 @@ def about():
 
 def contact():
     p = "/contact"
-    body = pagehead("Book a gus", "Corporate sessions, team building, brand activations, partnerships or a private gus. Choose what, where and when, and we confirm sauna and gus master.")
-    body += enquiry("Booking request", "Fill in what you know. We confirm venue, gus master and time.", anchor="form")
+    body = pagehead("Get a proposal", "Corporate sessions, team building, brand activations, partnerships or a private gus. Send a free, non-binding enquiry and we come back with price, location and facilities.")
+    body += enquiry("Send an enquiry", LEAD, anchor="form")
     return page(p, "Contact & Booking | Sauna Addict Copenhagen",
                 "Book saunagus for your company, team or private group in Copenhagen. Send an enquiry and we'll suggest venue, sauna master and format.",
                 body, schema=[ORG, crumbs(("Home", "/"), ("Contact & Booking", p))])
